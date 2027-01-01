@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ZIVO Customer Registration</title>
+</head>
+<body>
+    <h1>ZIVO</h1>
+    <h2>Customer Registration</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register</button>
+    </form>
+
+    <a href="{% url 'accounts:login' %}">Login</a>
+</body>
+</html>

@@ -1,0 +1,280 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ZIVO | Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F7F5EF;
+            color: #26332E;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            min-height: 85px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #FFFEFA;
+            border-bottom: 1px solid #EAE5D9;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #174638;
+        }
+
+        .back-link {
+            color: #174638;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .main-section {
+            min-height: calc(100vh - 85px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 55px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+            background: #FFFEFA;
+            padding: 45px;
+            border: 1px solid #E8E1D3;
+            box-shadow: 0 15px 40px rgba(29, 58, 46, .07);
+        }
+
+        .eyebrow {
+            text-align: center;
+            color: #B08D50;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            font-weight: 500;
+            color: #174638;
+            margin: 13px 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #85877F;
+            font-size: 13px;
+            margin-bottom: 32px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #174638;
+            margin-bottom: 8px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D8D2C5;
+            background: #FFFEFA;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        form input:focus {
+            border-color: #174638;
+        }
+
+        .helptext {
+            display: block;
+            font-size: 11px;
+            color: #85877F;
+            margin-top: 6px;
+        }
+
+        .errorlist {
+            color: #B33A3A;
+            font-size: 12px;
+            list-style: none;
+            margin-bottom: 8px;
+        }
+
+        .login-button {
+            width: 100%;
+            border: none;
+            background: #174638;
+            color: white;
+            padding: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: .3s;
+        }
+
+        .login-button:hover {
+            background: #12372D;
+        }
+
+        .register-links {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 13px;
+            line-height: 2.5;
+            color: #81857D;
+        }
+
+        .register-links a {
+            color: #174638;
+            font-weight: 700;
+            border-bottom: 1px solid #D3B477;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #F2E3BF;
+            color: #174638;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: #12372D;
+            color: #C2CEC6;
+            text-align: center;
+            padding: 22px;
+            font-size: 11px;
+        }
+
+        @media(max-width: 500px) {
+            .login-card {
+                padding: 30px 22px;
+            }
+
+            .navbar {
+                padding: 0 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">ZIVO.</a>
+        <a href="/" class="back-link">← BACK TO HOME</a>
+    </header>
+
+    <main class="main-section">
+
+        <div class="login-card">
+
+            <div class="eyebrow">WELCOME BACK</div>
+
+            <h1>Sign In</h1>
+
+            <p class="subtitle">
+                Enter your account details to continue shopping with ZIVO.
+            </p>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+                    <p>
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {{ field.errors }}
+                    </p>
+                {% endfor %}
+
+                <button type="submit" class="login-button">
+                    SIGN IN →
+                </button>
+            </form>
+
+            <div class="register-links">
+
+                Don't have an account?
+
+                <br>
+
+                <a href="{% url 'accounts:customer_register' %}">
+                    Customer Register
+                </a>
+
+                <br>
+
+                Want to sell on ZIVO?
+
+                <br>
+
+                <a href="{% url 'accounts:seller_register' %}">
+                    Become a Seller
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 ZIVO. All rights reserved.
+    </footer>
+
+</body>
+</html>

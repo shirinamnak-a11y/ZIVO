@@ -1,0 +1,200 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ZIVO | Online Shopping{% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #222;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #ffffff;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* LOGO */
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #d6ad60;
+            text-decoration: none;
+            letter-spacing: 2px;
+            flex-shrink: 0;
+        }
+
+        /* SEARCH BAR */
+        .nav-search {
+            display: flex;
+            flex: 1;
+            max-width: 500px;
+            height: 43px;
+        }
+
+        .nav-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-right: none;
+            border-radius: 6px 0 0 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .nav-search input:focus {
+            border-color: #d6ad60;
+        }
+
+        .nav-search button {
+            background: #222;
+            color: #d6ad60;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .nav-search button:hover {
+            background: #d6ad60;
+            color: #222;
+        }
+
+        /* NAVIGATION LINKS */
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+            flex-shrink: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #222;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #d6ad60;
+        }
+
+        main {
+            min-height: 70vh;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        /* MOBILE DESIGN */
+        @media(max-width: 850px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-search {
+                order: 3;
+                flex-basis: 100%;
+                max-width: 100%;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="/" class="logo">ZIVO.</a>
+
+       
+        <form method="GET"
+              action="{% url 'products:product_list' %}"
+              class="nav-search">
+
+            <input type="text"
+                   name="search"
+                   placeholder="Search for products...">
+
+            <button type="submit">SEARCH</button>
+
+        </form>
+
+       
+<ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/products/">Products</a></li>
+
+    {% if user.is_authenticated %}
+        {% if user.is_staff %}
+            <li>
+                <a href="{% url 'products:manage_flash_sales' %}">
+                    ⚡ Flash Sales
+                </a>
+            </li>
+        {% elif user.zivo_profile.role == 'seller' and user.zivo_profile.status == 'approved' %}
+            <li>
+                <a href="{% url 'products:manage_flash_sales' %}">
+                    ⚡ Flash Sales
+                </a>
+            </li>
+        {% endif %}
+    {% endif %}
+    {% if user.is_authenticated %}
+        <li><a href="{% url 'orders:order_history' %}">My Orders</a></li>
+        <li><a href="{% url 'accounts:dashboard' %}">My Account</a></li>
+    {% else %}
+        <li><a href="/accounts/login/">Login</a></li>
+        <li><a href="/accounts/register/customer/">Register</a></li>
+    {% endif %}
+</ul>
+
+
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 ZIVO. All Rights Reserved.</p>
+        <p>Shop Smart. Shop ZIVO.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.orders-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.orders-title {
+    color: #14213d;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.orders-table th {
+    background: #14213d;
+    color: white;
+    padding: 15px;
+}
+
+.orders-table td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.orders-table img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.orders-table select {
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.update-btn {
+    background: #fca311;
+    color: #14213d;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    color: #14213d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@media(max-width: 768px) {
+    .orders-container {
+        overflow-x: auto;
+    }
+}
+</style>
+
+<div class="orders-container">
+
+    <h1 class="orders-title">Seller Orders</h1>
+
+    {% if orders %}
+
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Customer</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Order Status</th>
+                <th>Update Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in orders %}
+            <tr>
+                <td>
+                    {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                    {% else %}
+                    No Image
+                    {% endif %}
+                </td>
+
+                <td>{{ item.product.name }}</td>
+
+                <td>{{ item.order.customer_name }}</td>
+
+                <td>{{ item.quantity }}</td>
+
+                <td>₹{{ item.price }}</td>
+
+                <td>{{ item.order.status|title }}</td>
+
+                <td>
+                    <form method="POST"
+                         {% csrf_token %}
+                          action="{% url 'vendors:update_order_status' item.id %}">
+                        
+
+                        <select name="status">
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+
+                        <button type="submit" class="update-btn">
+                            Update
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+        <p>No orders available yet.</p>
+    {% endif %}
+
+    <a href="{% url 'accounts:seller_dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

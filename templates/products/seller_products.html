@@ -1,0 +1,303 @@
+```html
+{% extends "config/base.html" %}
+
+{% block title %}My Products | ZIVO{% endblock %}
+
+{% block content %}
+
+<style>
+    .products-container {
+        max-width: 1150px;
+        margin: 45px auto;
+        padding: 20px;
+    }
+
+    .products-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .products-header h2 {
+        color: #14213d;
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .products-header p {
+        color: #777;
+    }
+
+    .add-btn {
+        background: #fca311;
+        color: #14213d;
+        padding: 13px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .add-btn:hover {
+        background: #e89500;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .product-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+        background: #f0f2f5;
+    }
+
+    .no-image {
+        height: 220px;
+        background: #e9edf3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #777;
+    }
+
+    .product-details {
+        padding: 20px;
+    }
+
+    .product-details h3 {
+        color: #14213d;
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+
+    .product-details p {
+        color: #666;
+        margin-bottom: 10px;
+        line-height: 1.5;
+    }
+
+    .price {
+        color: #24527a !important;
+        font-size: 21px;
+        font-weight: bold;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        margin: 8px 0 15px;
+        text-transform: uppercase;
+    }
+
+    .pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .approved {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .rejected {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .product-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .edit-btn {
+        background: #24527a;
+        color: white;
+        padding: 9px 15px;
+        text-decoration: none;
+        border-radius: 6px;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+        color: white;
+        padding: 9px 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .empty-box {
+        background: white;
+        text-align: center;
+        padding: 55px 20px;
+        border-radius: 14px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    }
+
+    .empty-box h3 {
+        color: #14213d;
+        margin-bottom: 12px;
+    }
+
+    .empty-box p {
+        color: #777;
+        margin-bottom: 22px;
+    }
+
+    .message {
+        background: #e8f5e9;
+        color: #256029;
+        padding: 12px;
+        border-radius: 7px;
+        margin-bottom: 15px;
+    }
+
+    @media(max-width: 600px) {
+        .products-header {
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<div class="products-container">
+
+    <div class="products-header">
+        <div>
+            <h2>My Products</h2>
+            <p>Manage your products on ZIVO Marketplace.</p>
+        </div>
+
+        <a href="{% url 'products:add_product' %}" class="add-btn">
+            + Add New Product
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if products %}
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <div class="product-card">
+
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            class="product-image"
+                        >
+                    {% else %}
+                        <div class="no-image">
+                            No Image Available
+                        </div>
+                    {% endif %}
+
+                    <div class="product-details">
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p class="price">
+                            ₹{{ product.price }}
+                        </p>
+
+                        <p>
+                            <strong>Category:</strong>
+                            {{ product.get_category_display }}
+                        </p>
+
+                        <p>
+                            <strong>Stock:</strong>
+                            {{ product.stock }}
+                        </p>
+
+                        <p>
+                            {{ product.description|truncatewords:15 }}
+                        </p>
+
+                        <span class="status {{ product.status }}">
+                            {{ product.get_status_display }}
+                        </span>
+
+                        <div class="product-actions">
+
+                            <a
+                                href="{% url 'products:edit_product' product.pk %}"
+                                class="edit-btn">
+                                Edit
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{% url 'products:delete_product' product.pk %}"
+                                onsubmit="return confirm('Are you sure you want to delete this product?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-box">
+
+            <h3>No Products Yet</h3>
+
+            <p>
+                You haven't added any products to your shop.
+                Start adding products to your ZIVO store!
+            </p>
+
+            <a href="{% url 'products:add_product' %}" class="add-btn">
+                Add Your First Product
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+```

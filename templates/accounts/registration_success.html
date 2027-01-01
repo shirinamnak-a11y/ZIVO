@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIVO | Registration Successful</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 45px 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 35px;
+            font-weight: bold;
+            color: #182c50;
+            margin-bottom: 25px;
+        }
+
+        .check {
+            font-size: 55px;
+            color: #219653;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #182c50;
+            font-size: 25px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.7;
+            margin: 15px 0;
+        }
+
+        .status {
+            background: #fff5df;
+            color: #936000;
+            padding: 13px;
+            border-radius: 8px;
+            margin: 22px 0;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            background: #182c50;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        a:hover {
+            background: #294b83;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">ZIVO</div>
+
+    <div class="check">✓</div>
+
+    <h1>Registration Successful!</h1>
+
+    <p>
+        Thank you for registering with ZIVO.
+    </p>
+
+    <div class="status">
+        Your account is awaiting admin approval.
+    </div>
+
+    <p>
+        You will be able to log in after the administrator
+        approves your registration.
+    </p>
+
+    <a href="{% url 'home' %}">Back to Homepage</a>
+
+</div>
+
+</body>
+</html>

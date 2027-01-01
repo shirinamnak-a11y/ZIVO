@@ -1,0 +1,399 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.checkout-page {
+    background: #f8f5ef;
+    min-height: 100vh;
+    padding: 50px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.checkout-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.checkout-title {
+    text-align: center;
+    font-size: 34px;
+    color: #222;
+    margin-bottom: 35px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+}
+
+.checkout-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.checkout-box h2 {
+    font-size: 21px;
+    margin-bottom: 22px;
+    color: #222;
+}
+
+.checkout-box input[type="text"],
+.checkout-box input[type="tel"],
+.checkout-box textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+    outline: none;
+}
+
+.checkout-box input:focus,
+.checkout-box textarea:focus {
+    border-color: #e67e22;
+}
+
+.checkout-box textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.checkout-box label.field-label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+.payment-heading {
+    margin-top: 32px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.payment-option:hover {
+    border-color: #e67e22;
+    background: #fff8f1;
+}
+
+.payment-option:has(input:checked) {
+    border: 2px solid #e67e22;
+    background: #fff8f1;
+}
+
+.payment-option input {
+    width: 19px;
+    height: 19px;
+    accent-color: #e67e22;
+}
+
+.payment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.payment-info strong {
+    color: #292929;
+    font-size: 15px;
+}
+
+.payment-info small {
+    color: #777;
+}
+
+.place-order {
+    width: 100%;
+    padding: 16px;
+    background: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.place-order:hover {
+    background: #c96312;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item p {
+    margin-top: 7px;
+    color: #777;
+    font-size: 14px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 2px solid #eee;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.checkout-error {
+    background: #ffe5e5;
+    color: #b42318;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #e67e22;
+    margin-top: 20px;
+    text-decoration: none;
+}
+
+.secure-text {
+    color: #777;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+@media(max-width: 750px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-box {
+        padding: 20px;
+    }
+
+    .checkout-title {
+        font-size: 27px;
+    }
+}
+</style>
+
+<div class="checkout-page">
+
+    <div class="checkout-container">
+
+        <h1 class="checkout-title">
+            Complete Your Order
+        </h1>
+
+        <div class="checkout-layout">
+
+            <!-- LEFT: DELIVERY AND PAYMENT -->
+
+            <div class="checkout-box">
+
+                <h2>Delivery Information</h2>
+
+                {% if error %}
+                    <div class="checkout-error">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    
+
+                    {% csrf_token %}
+                
+                                    <label class="field-label">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="customer_name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label class="field-label">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        maxlength="15"
+                        required
+                    >
+
+                    <label class="field-label">
+                        Complete Delivery Address
+                    </label>
+
+                    <textarea
+                        name="address"
+                        placeholder="House name, street, city, state, PIN code"
+                        required
+                    ></textarea>
+
+                    <!-- PAYMENT SECTION -->
+
+                    <h2 class="payment-heading">
+                        Select Payment Method
+                    </h2>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="cod"
+                            checked
+                            required
+                        >
+
+                        <span class="payment-info">
+                            <strong>💵 Cash on Delivery</strong>
+                            <small>Pay when your order arrives.</small>
+                        </span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="upi"
+                        >
+
+                        <span class="payment-info">
+                            <strong>📱 UPI Payment</strong>
+                            <small>Google Pay, PhonePe, Paytm</small>
+                        </span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="card"
+                        >
+
+                        <span class="payment-info">
+                            <strong>💳 Debit / Credit Card</strong>
+                            <small>Visa, Mastercard and other supported cards</small>
+                        </span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="netbanking"
+                        >
+
+                        <span class="payment-info">
+                            <strong>🏦 Net Banking</strong>
+                            <small>Pay through your bank.</small>
+                        </span>
+
+                    </label>
+
+                    <button
+                        type="submit"
+                        class="place-order"
+                    >
+                        Place Order
+                    </button>
+
+                    <p class="secure-text">
+                        🔒 Secure checkout with ZIVO
+                    </p>
+
+                </form>
+
+                <a href="/cart/" class="back-link">
+                    ← Back to Cart
+                </a>
+
+            </div>
+
+            <!-- RIGHT: ORDER SUMMARY -->
+
+            <div class="checkout-box">
+
+                <h2>Your Order Summary</h2>
+
+                {% for item in cart_items %}
+
+                    <div class="order-item">
+
+                        <div>
+                            <strong>
+                                {{ item.product.name }}
+                            </strong>
+
+                            <p>
+                                Quantity: {{ item.quantity }}
+                            </p>
+                        </div>
+
+                        <strong>
+                            ₹{{ item.price|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>Your cart is empty.</p>
+
+                {% endfor %}
+
+                <div class="total-row">
+
+                    <span>Total Amount</span>
+
+                    <span>
+                        ₹{{ total|floatformat:2 }}
+                    </span>
+
+                </div>
+
+                <p class="secure-text">
+                    Thank you for shopping with ZIVO!
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

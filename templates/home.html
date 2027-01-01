@@ -1,0 +1,280 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ZIVO | Online Shopping{% endblock %}
+
+{% block content %}
+
+<style>
+.home-hero {
+    background: linear-gradient(120deg, #111, #29231a);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.home-hero h1 {
+    font-size: 55px;
+    letter-spacing: 7px;
+    color: #d6ad60;
+}
+
+.home-hero p {
+    font-size: 18px;
+    color: #eee;
+    margin: 20px 0 30px;
+}
+
+.shop-now {
+    display: inline-block;
+    background: #d6ad60;
+    color: #171717;
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.shop-now:hover {
+    background: white;
+}
+
+/* SEARCH */
+/* ZIVO SEARCH BAR */
+.home-search {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 90%;
+    max-width: 650px;
+    margin: 35px auto;
+    position: relative;
+    z-index: 10;
+}
+
+.home-search input {
+    display: block !important;
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    border: 2px solid #d6ad60;
+    border-radius: 8px 0 0 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.home-search button {
+    display: block !important;
+    background: #222;
+    color: #d6ad60;
+    border: none;
+    padding: 0 25px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* CATEGORIES */
+.home-categories {
+    background: #f8f7f4;
+    padding: 55px 6%;
+    text-align: center;
+}
+
+.home-categories h2,
+.featured-section h2 {
+    color: #222;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+.category-card {
+    background: #222;
+    color: #d6ad60;
+    padding: 25px 10px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    background: #d6ad60;
+    color: #222;
+    transform: translateY(-4px);
+}
+
+/* FEATURED PRODUCTS */
+.featured-section {
+    padding: 60px 6%;
+    background: white;
+    text-align: center;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.featured-card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 20px;
+}
+
+.featured-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: #f5f3ef;
+    padding: 15px;
+}
+
+.featured-card h3 {
+    margin: 15px 5px 8px;
+}
+
+.featured-price {
+    color: #b88635;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.view-product {
+    background: #222;
+    color: #d6ad60;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 5px;
+}
+
+.view-all {
+    display: inline-block;
+    margin-top: 35px;
+    background: #d6ad60;
+    color: #222;
+    padding: 13px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+@media(max-width: 600px) {
+    .home-hero h1 {
+        font-size: 35px;
+    }
+}
+</style>
+
+<!-- HERO SECTION -->
+<section class="home-hero">
+
+    <h1>WELCOME TO ZIVO</h1>
+
+    <p>Discover quality products from trusted sellers.</p>
+
+    <a href="{% url 'products:product_list' %}" class="shop-now">
+        SHOP NOW
+    </a>
+
+</section>
+
+<!-- HOMEPAGE SEARCH -->
+<form method="GET"
+      action="{% url 'products:product_list' %}"
+      class="home-search">
+
+    <input type="text"
+           name="search"
+           placeholder="Search for products...">
+
+    <button type="submit">SEARCH</button>
+
+</form>
+
+<!-- CATEGORY SECTION -->
+<section class="home-categories">
+
+    <h2>SHOP BY CATEGORY</h2>
+
+    <div class="category-grid">
+
+        <a href="{% url 'products:product_list' %}?category=electronics"
+           class="category-card">Electronics</a>
+
+        <a href="{% url 'products:product_list' %}?category=fashion"
+           class="category-card">Fashion</a>
+
+        <a href="{% url 'products:product_list' %}?category=beauty"
+           class="category-card">Beauty</a>
+
+        <a href="{% url 'products:product_list' %}?category=home"
+           class="category-card">Home & Living</a>
+
+        <a href="{% url 'products:product_list' %}?category=sports"
+           class="category-card">Sports</a>
+
+        <a href="{% url 'products:product_list' %}?category=books"
+           class="category-card">Books</a>
+
+    </div>
+
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-section">
+
+    <h2>EXPLORE OUR PRODUCTS</h2>
+
+    {% if products %}
+
+        <div class="featured-grid">
+
+            {% for product in products %}
+
+                <div class="featured-card">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}">
+                    {% endif %}
+
+                    <h3>{{ product.name }}</h3>
+
+                    <div class="featured-price">
+                        ₹{{ product.price }}
+                    </div>
+
+                    <a href="{% url 'products:product_detail' product.id %}"
+                       class="view-product">
+                        VIEW PRODUCT
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No approved products available yet.</p>
+
+    {% endif %}
+
+    <a href="{% url 'products:product_list' %}" class="view-all">
+        VIEW ALL PRODUCTS
+    </a>
+
+</section>
+
+{% endblock %}

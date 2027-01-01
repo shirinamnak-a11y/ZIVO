@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | ZIVO</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F7F5EF;
+            color: #26332E;
+        }
+
+        header {
+            background: #FFFEFA;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #EAE5D9;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            color: #174638;
+            font-size: 29px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        header a {
+            color: #174638;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: #174638;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #85877F;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #FFFEFA;
+            padding: 28px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            border: 1px solid #EAE5D9;
+        }
+
+        .card h2 {
+            margin-bottom: 22px;
+            font-size: 24px;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info p {
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            background: #E9F1EA;
+            color: #174638;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        /* TRACKING TIMELINE */
+
+        .tracking {
+            margin-top: 15px;
+        }
+
+        .track-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .track-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .track-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 50%;
+            background: #E8E5DC;
+            color: #999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        .track-step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 18px;
+            top: 38px;
+            height: calc(100% - 38px);
+            width: 2px;
+            background: #E5E1D7;
+        }
+
+        .track-step.completed .track-icon {
+            background: #174638;
+            color: #D3B477;
+        }
+
+        .track-step.completed:not(:last-child)::after {
+            background: #174638;
+        }
+
+        .track-text h3 {
+            font-size: 15px;
+            margin: 5px 0;
+            color: #174638;
+        }
+
+        .track-text p {
+            font-size: 12px;
+            color: #85877F;
+        }
+
+        .track-step.current .track-icon {
+            outline: 3px solid #D3B477;
+        }
+
+        .cancelled {
+            color: #B23B35;
+            background: #FBE9E7;
+            padding: 15px;
+            border-radius: 7px;
+            font-weight: 700;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid #EAE5D9;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 22px;
+            font-weight: bold;
+            color: #B08D50;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #174638;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .back-btn:hover {
+            background: #B08D50;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            color: #85877F;
+        }
+
+        @media(max-width: 600px) {
+            .info {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 20px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ZIVO.</div>
+    <a href="{% url 'orders:order_history' %}">MY ORDERS</a>
+</header>
+
+<div class="container">
+
+    <h1>Track Your Order</h1>
+    <p class="subtitle">Follow your ZIVO purchase from order placement to delivery.</p>
+
+    <div class="card">
+        <h2>Order #{{ order.id }}</h2>
+
+        <p>
+            Current Status:
+            <span class="status">{{ order.get_status_display }}</span>
+        </p>
+
+        <br>
+
+        {% if order.status == 'cancelled' %}
+
+            <div class="cancelled">
+                This order has been cancelled.
+            </div>
+
+        {% else %}
+
+            <div class="tracking">
+
+                <div class="track-step {% if order.status == 'pending' or order.status == 'confirmed' or order.status == 'shipped' or order.status == 'delivered' %}completed{% endif %} {% if order.status == 'pending' %}current{% endif %}">
+                    <div class="track-icon">✓</div>
+                    <div class="track-text">
+                        <h3>Order Placed</h3>
+                        <p>Your order has been received by ZIVO.</p>
+                    </div>
+                </div>
+
+                <div class="track-step {% if order.status == 'confirmed' or order.status == 'shipped' or order.status == 'delivered' %}completed{% endif %} {% if order.status == 'confirmed' %}current{% endif %}">
+                    <div class="track-icon">✓</div>
+                    <div class="track-text">
+                        <h3>Order Confirmed</h3>
+                        <p>Your order has been confirmed.</p>
+                    </div>
+                </div>
+
+                <div class="track-step {% if order.status == 'shipped' or order.status == 'delivered' %}completed{% endif %} {% if order.status == 'shipped' %}current{% endif %}">
+                    <div class="track-icon">➤</div>
+                    <div class="track-text">
+                        <h3>Shipped</h3>
+                        <p>Your package is on its way.</p>
+                    </div>
+                </div>
+
+                <div class="track-step {% if order.status == 'delivered' %}completed current{% endif %}">
+                    <div class="track-icon">★</div>
+                    <div class="track-text">
+                        <h3>Delivered</h3>
+                        <p>Your order has been delivered successfully.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Order Information</h2>
+
+        <div class="info">
+            <p><strong>Order Date:</strong><br>{{ order.created_at|date:"d M Y, h:i A" }}</p>
+
+            <p><strong>Customer:</strong><br>{{ order.customer_name }}</p>
+
+            <p><strong>Phone:</strong><br>{{ order.phone }}</p>
+
+            <p><strong>Delivery Address:</strong><br>{{ order.address }}</p>
+
+            <p><strong>Payment Method:</strong><br>{{ order.get_payment_method_display }}</p>
+
+            <p><strong>Payment Status:</strong><br>{{ order.get_payment_status_display }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Purchased Products</h2>
+
+        {% for item in order.items.all %}
+            <div class="item">
+                <div>
+                    <strong>{{ item.product.name }}</strong><br>
+                    Quantity: {{ item.quantity }}
+                </div>
+
+                <div>
+                    ₹{{ item.price }}
+                </div>
+            </div>
+        {% empty %}
+            <p>No products found for this order.</p>
+        {% endfor %}
+
+        <div class="total">
+            Total: ₹{{ order.total_amount }}
+        </div>
+    </div>
+
+    <a href="{% url 'orders:order_history' %}" class="back-btn">
+        ← Back to My Orders
+    </a>
+
+</div>
+
+<footer>
+    © 2026 ZIVO Marketplace. All Rights Reserved.
+</footer>
+
+</body>
+</html>

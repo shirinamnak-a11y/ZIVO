@@ -1,0 +1,238 @@
+
+{% extends 'config/base.html' %}
+
+{% block content %}
+
+<style>
+.wishlist-section {
+    padding: 35px 6% 50px;
+    background: #f8f8f8;
+    min-height: 100vh;
+}
+
+.wishlist-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.wishlist-heading h1 {
+    font-size: 38px;
+    letter-spacing: 3px;
+    color: #171717;
+    margin-bottom: 10px;
+}
+
+.wishlist-heading p {
+    color: #777;
+    font-size: 15px;
+}
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.wishlist-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.wishlist-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.wishlist-image {
+    width: 100%;
+    height: 260px;
+    background: #eee;
+    overflow: hidden;
+}
+
+.wishlist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wishlist-info {
+    padding: 20px;
+}
+
+.wishlist-info h3 {
+    font-size: 18px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.wishlist-price {
+    font-size: 19px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 18px;
+}
+
+.wishlist-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #263b2b;
+    color: #d6b45c;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.wishlist-button:hover {
+    background: #b99a45;
+    color: white;
+}
+
+.remove-button {
+    width: 100%;
+    padding: 12px;
+    background: #fff;
+    color: #a33;
+    border: 1px solid #a33;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.remove-button:hover {
+    background: #a33;
+    color: white;
+}
+
+.empty-wishlist {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+}
+
+.empty-wishlist h2 {
+    color: #263b2b;
+    margin-bottom: 12px;
+}
+
+.empty-wishlist p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+@media(max-width: 1000px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wishlist-heading h1 {
+        font-size: 28px;
+    }
+}
+</style>
+
+<section class="wishlist-section">
+
+    <div class="wishlist-heading">
+        <h1>MY WISHLIST ♡</h1>
+        <p>Your favourite products, all in one place.</p>
+    </div>
+
+    {% if wishlist_items %}
+
+        <div class="wishlist-grid">
+
+            {% for item in wishlist_items %}
+
+                <div class="wishlist-card">
+
+                    <div class="wishlist-image">
+
+                        {% if item.product.image %}
+                            <img
+                                src="{{ item.product.image.url }}"
+                                alt="{{ item.product.name }}"
+                            >
+                        {% else %}
+                            <div style="text-align:center; padding:100px 10px; color:#999;">
+                                Image coming soon
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="wishlist-info">
+
+                        <h3>{{ item.product.name }}</h3>
+
+                        <div class="wishlist-price">
+                            ₹{{ item.product.price }}
+                        </div>
+
+                        <a
+                            href="{% url 'products:product_detail' item.product.id %}"
+                            class="wishlist-button"
+                        >
+                            VIEW PRODUCT
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{% url 'products:toggle_wishlist' item.product.id %}"
+                        >
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="next"
+                                value="{% url 'products:wishlist' %}"
+                            >
+
+                            <button type="submit" class="remove-button">
+                                ♡ REMOVE FROM WISHLIST
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-wishlist">
+
+            <h2>Your Wishlist is Empty ♡</h2>
+
+            <p>You haven't saved any products yet.</p>
+
+            <a
+                href="{% url 'products:product_list' %}"
+                class="wishlist-button"
+                style="display:inline-block; padding:12px 30px;"
+            >
+                EXPLORE PRODUCTS
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

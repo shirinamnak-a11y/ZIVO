@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIVO - Seller Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+        h1 { color: #d69e28; text-align: center; }
+        h2 { text-align: center; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #171923;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover { background: #d69e28; }
+        .errors { color: #c62828; font-size: 13px; }
+        .notice {
+            background: #fff5d9;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        a { color: #b47c12; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>ZIVO</h1>
+    <h2>Seller Registration</h2>
+
+    <p class="notice">
+        Your seller account requires admin approval
+        before you can start selling products.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}
+                <div class="errors">{{ error }}</div>
+            {% endfor %}
+        {% endfor %}
+
+        {% for error in form.non_field_errors %}
+            <div class="errors">{{ error }}</div>
+        {% endfor %}
+
+        <button type="submit">Register as Seller</button>
+    </form>
+
+    <p>Already registered? <a href="/accounts/login/">Login</a></p>
+    <p><a href="/">Back to ZIVO Home</a></p>
+</div>
+</body>
+</html>

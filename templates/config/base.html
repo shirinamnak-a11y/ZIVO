@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ZIVO{% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #263b2b;
+        }
+
+        /* MAIN HEADER */
+
+        header {
+            background: #263b2b;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: 30px;
+            letter-spacing: 3px;
+            color: #d6b45c;
+            flex-shrink: 0;
+        }
+
+        /* SEARCH BAR */
+
+        .navbar-search {
+            flex: 1;
+            max-width: 480px;
+            min-width: 180px;
+        }
+
+        .navbar-search form {
+            display: flex;
+            background: white;
+            border: 1px solid #d6b45c;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .navbar-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 15px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .navbar-search button {
+            background: #d6b45c;
+            color: #263b2b;
+            border: none;
+            padding: 12px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .navbar-search button:hover {
+            background: #b99a45;
+            color: white;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d6b45c;
+        }
+
+        main {
+            min-height: 75vh;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #263b2b;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 750px) {
+            header {
+                justify-content: center;
+            }
+
+            .navbar-search {
+                order: 3;
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin-left: 5px;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<header>
+
+    <!-- ZIVO LOGO -->
+
+    <h1>ZIVO</h1>
+
+    <!-- SEARCH BAR -->
+
+    <div class="navbar-search">
+
+        <form method="GET" action="{% url 'products:product_list' %}">
+
+            <input
+                type="search"
+                name="search"
+                placeholder="Search products..."
+                value="{% if request.GET.search %}{{ request.GET.search }}{% endif %}"
+            >
+
+            <button type="submit">
+                SEARCH
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- NAVIGATION LINKS -->
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products/">Explore</a>
+        <a href="/products/seller/">My Products</a>
+        <a href="/accounts/logout/">Logout</a>
+    </nav>
+
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    © 2026 ZIVO. All Rights Reserved.
+</footer>
+
+</body>
+</html>

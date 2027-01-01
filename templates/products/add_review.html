@@ -1,0 +1,83 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.review-container {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 35px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.review-container h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.review-container p {
+    text-align: center;
+    color: #777;
+}
+
+.review-container label {
+    display: block;
+    margin: 20px 0 8px;
+    font-weight: 600;
+}
+
+.review-container select,
+.review-container textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.review-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.review-btn:hover {
+    background: #444;
+}
+</style>
+
+<div class="review-container">
+
+    <h2>Write a Review</h2>
+
+    <p>Share your experience with {{ product.name }}</p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Rating</label>
+        {{ form.rating }}
+
+        <label>Your Review</label>
+        {{ form.comment }}
+
+        <button type="submit" class="review-btn">
+            Submit Review
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

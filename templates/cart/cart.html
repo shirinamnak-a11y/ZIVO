@@ -1,0 +1,366 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Cart | ZIVO{% endblock %}
+
+{% block content %}
+
+<style>
+.cart-page {
+    background: #f8f7f4;
+    min-height: 100vh;
+    padding: 50px 6%;
+}
+
+.cart-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.cart-heading h1 {
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: #222;
+}
+
+.cart-heading p {
+    color: #777;
+}
+
+.cart-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 30px;
+    align-items: start;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cart-item {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.cart-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background: #f5f3ef;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-details h3 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.item-details p {
+    color: #777;
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.item-price {
+    color: #b88635;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.old-price {
+    color: #999;
+    font-size: 14px;
+}
+
+.offer-label {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #25833c;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.saving {
+    color: #25833c !important;
+    font-weight: bold;
+}
+
+/* SUMMARY */
+.cart-summary {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 20px;
+}
+
+.cart-summary h2 {
+    color: #222;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+    color: #666;
+    font-size: 14px;
+    gap: 10px;
+}
+
+.summary-row.total {
+    color: #222;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.summary-row.savings {
+    color: #25833c;
+    font-weight: bold;
+}
+
+.summary-divider {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 20px 0;
+}
+
+.checkout-button {
+    display: block;
+    text-align: center;
+    background: #222;
+    color: #d6ad60;
+    padding: 15px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.checkout-button:hover {
+    background: #d6ad60;
+    color: #222;
+}
+
+.continue-shopping {
+    display: block;
+    text-align: center;
+    color: #555;
+    text-decoration: none;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.empty-cart {
+    background: white;
+    padding: 65px 20px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 650px;
+    margin: auto;
+}
+
+.empty-cart h2 {
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.empty-cart p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+@media(max-width: 800px) {
+    .cart-container {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+}
+
+@media(max-width: 500px) {
+    .cart-item {
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .cart-item img {
+        width: 90px;
+        height: 100px;
+    }
+
+    .item-details h3 {
+        font-size: 16px;
+    }
+
+    .cart-heading h1 {
+        font-size: 27px;
+    }
+}
+</style>
+
+<section class="cart-page">
+
+    <div class="cart-heading">
+        <h1>MY SHOPPING CART</h1>
+        <p>Review your selected products before checkout.</p>
+    </div>
+
+    {% if cart_items %}
+
+        <div class="cart-container">
+
+            <!-- CART ITEMS -->
+            <div class="cart-items">
+
+                {% for item in cart_items %}
+
+                    <div class="cart-item">
+
+                        {% if item.product.image %}
+
+                            <img src="{{ item.product.image.url }}"
+                                 alt="{{ item.product.name }}">
+
+                        {% else %}
+
+                            <img src="{% static 'images/no-image.png' %}"
+                                 alt="Product image">
+
+                        {% endif %}
+
+                        <div class="item-details">
+
+                            <h3>{{ item.product.name }}</h3>
+
+                            <p>
+                                Quantity: {{ item.quantity }}
+                            </p>
+
+                            {% if item.active_offer %}
+
+                                <span class="offer-label">
+                                    {{ item.active_offer.discount_percentage }}% OFF
+                                </span>
+
+                                <div class="item-price">
+                                    ₹{{ item.unit_price|floatformat:2 }}
+                                </div>
+
+                                <p>
+                                    Original:
+                                    <del class="old-price">
+                                        ₹{{ item.original_price|floatformat:2 }}
+                                    </del>
+                                </p>
+
+                                <p class="saving">
+                                    You save: ₹{{ item.savings|floatformat:2 }}
+                                </p>
+
+                            {% else %}
+
+                                <div class="item-price">
+                                    ₹{{ item.unit_price|floatformat:2 }}
+                                </div>
+
+                            {% endif %}
+
+                            <p>
+                                Item Total:
+                                <strong>
+                                    ₹{{ item.total_price|floatformat:2 }}
+                                </strong>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- CART SUMMARY -->
+            <div class="cart-summary">
+
+                <h2>ORDER SUMMARY</h2>
+
+                <div class="summary-row">
+                    <span>Original Subtotal</span>
+                    <span>₹{{ subtotal|floatformat:2 }}</span>
+                </div>
+
+                <div class="summary-row savings">
+                    <span>Total Savings</span>
+                    <span>- ₹{{ total_savings|floatformat:2 }}</span>
+                </div>
+
+                <hr class="summary-divider">
+
+                <div class="summary-row total">
+                    <span>Final Total</span>
+                    <span>₹{{ total|floatformat:2 }}</span>
+                </div>
+
+               <a href="{% url 'orders:checkout' %}" class="checkout-button">
+    PROCEED TO CHECKOUT
+</a>
+
+                <a href="{% url 'products:product_list' %}"
+                   class="continue-shopping">
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <h2>Your Cart is Empty!</h2>
+
+            <p>
+                You haven't added any products to your cart yet.
+                Start exploring ZIVO.
+            </p>
+
+            <a href="{% url 'products:product_list' %}"
+               class="checkout-button">
+                START SHOPPING
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

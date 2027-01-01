@@ -1,0 +1,461 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }} | ZIVO{% endblock %}
+
+{% block content %}
+
+<style>
+.product-page {
+    background: #f8f7f4;
+    padding: 65px 7%;
+    min-height: 80vh;
+}
+
+.product-wrapper {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.product-image {
+    width: 100%;
+    height: 440px;
+    object-fit: contain;
+    background: #f8f8f8;
+    border-radius: 14px;
+    padding: 15px;
+}
+
+.product-info {
+    padding: 15px 5px;
+}
+
+.product-category {
+    display: inline-block;
+    background: #f1eee8;
+    color: #777;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.product-name {
+    font-size: 32px;
+    color: #222;
+    margin: 18px 0;
+}
+
+.product-description {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.product-price {
+    font-size: 29px;
+    font-weight: bold;
+    color: #222;
+    margin: 20px 0;
+}
+
+.stock-info {
+    color: #16803c;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* FLASH SALE */
+
+.flash-sale-box {
+    background: #fff3e8;
+    border: 1px solid #ffb36b;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 22px 0;
+}
+
+.sale-label {
+    display: inline-block;
+    background: #e63946;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.original-price {
+    margin-top: 18px;
+    color: #777;
+    font-size: 15px;
+}
+
+.original-price del {
+    color: #888;
+}
+
+.discount-price {
+    color: #e63946;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.discount-text {
+    color: #16803c;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.sale-dates {
+    color: #666;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* BUTTONS */
+
+.product-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.action-btn {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.wishlist-btn {
+    background: #222;
+    color: white;
+}
+
+.wishlist-btn:hover {
+    background: #e63946;
+}
+
+.login-message {
+    color: #777;
+    margin-top: 15px;
+}
+
+/* REVIEWS */
+
+.review-section {
+    max-width: 1150px;
+    margin: 50px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.review-section h2 {
+    margin-bottom: 25px;
+}
+
+.review-form textarea,
+.review-form select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.review-form button {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.review-card {
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.review-card p {
+    color: #666;
+}
+
+.review-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.review-actions a,
+.review-actions button {
+    color: #e63946;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+@media(max-width: 768px) {
+    .product-page {
+        padding: 25px 4%;
+    }
+
+    .product-wrapper {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .product-image {
+        height: 300px;
+    }
+
+    .product-name {
+        font-size: 25px;
+    }
+
+    .review-section {
+        margin: 25px 4%;
+        padding: 20px;
+    }
+}
+</style>
+
+
+<div class="product-page">
+
+    <div class="product-wrapper">
+
+        <!-- PRODUCT IMAGE -->
+
+        <div>
+            {% if product.image %}
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}"
+                    class="product-image"
+                >
+            {% else %}
+                <div class="product-image">
+                    No Image Available
+                </div>
+            {% endif %}
+        </div>
+
+
+        <!-- PRODUCT INFORMATION -->
+
+        <div class="product-info">
+
+            <span class="product-category">
+                {{ product.get_category_display }}
+            </span>
+
+            <h1 class="product-name">
+                {{ product.name }}
+            </h1>
+
+            <p class="product-description">
+                {{ product.description }}
+            </p>
+
+
+            <!-- FLASH SALE PRICE -->
+
+            {% if offer and offer.is_currently_valid %}
+
+                <div class="flash-sale-box">
+
+                    <span class="sale-label">
+                        ⚡ FLASH SALE
+                    </span>
+
+                    <p class="original-price">
+                        Original Price:
+                        <del>₹{{ product.price|floatformat:2 }}</del>
+                    </p>
+
+                    <h2 class="discount-price">
+                        ₹{{ offer.discounted_price|floatformat:2 }}
+                    </h2>
+
+                    <p class="discount-text">
+                        {{ offer.discount_percentage }}% OFF
+                    </p>
+
+                    <p class="sale-dates">
+                        Offer ends:
+                        {{ offer.end_date|date:"d M Y, h:i A" }}
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <div class="product-price">
+                    ₹{{ product.price|floatformat:2 }}
+                </div>
+
+            {% endif %}
+
+
+            <!-- STOCK -->
+
+            <p class="stock-info">
+                {% if product.stock > 0 %}
+                    In Stock: {{ product.stock }}
+                {% else %}
+                    Out of Stock
+                {% endif %}
+            </p>
+
+
+            <!-- WISHLIST -->
+
+            <div class="product-actions">
+
+                {% if user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'products:toggle_wishlist' product.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="action-btn wishlist-btn">
+
+                            {% if is_wishlisted %}
+                                ♥ Remove from Wishlist
+                            {% else %}
+                                ♡ Add to Wishlist
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p class="login-message">
+                        Please
+                        <a href="{% url 'accounts:login' %}">login</a>
+                        to add products to your wishlist.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CUSTOMER REVIEWS -->
+
+    <div class="review-section">
+
+        <h2>Customer Reviews</h2>
+
+        {% if user.is_authenticated %}
+
+            <form method="POST"
+                  action="{% url 'products:add_review' product.id %}"
+                  class="review-form">
+
+                {% csrf_token %}
+
+                {{ review_form.rating }}
+
+                {{ review_form.comment }}
+
+                <button type="submit">
+                    Submit Review
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p>
+                Please
+                <a href="{% url 'accounts:login' %}">login</a>
+                to write a review.
+            </p>
+
+        {% endif %}
+
+
+        <!-- EXISTING REVIEWS -->
+
+        {% for review in reviews %}
+
+            <div class="review-card">
+
+                <strong>
+                    {{ review.user.username }}
+                </strong>
+
+                <p>
+                    ⭐ {{ review.rating }}/5
+                </p>
+
+                <p>
+                    {{ review.comment }}
+                </p>
+
+                <small>
+                    {{ review.created_at|date:"d M Y" }}
+                </small>
+
+                {% if user == review.user %}
+
+                    <div class="review-actions">
+
+                        <a href="{% url 'products:edit_review' review.id %}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'products:delete_review' review.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    onclick="return confirm('Delete this review?')">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>No reviews yet. Be the first to review this product!</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

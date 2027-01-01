@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | ZIVO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #172554;
+        }
+
+        header {
+            background: #101c3a;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff9f43;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: #fff0d9;
+            color: #b45309;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .order-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #475569;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .details {
+            background: #172554;
+            color: white;
+        }
+
+        .cancel {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty {
+            background: white;
+            padding: 50px 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .shop {
+            display: inline-block;
+            margin-top: 20px;
+            background: #ff9f43;
+            color: #101c3a;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #101c3a;
+            color: white;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ZIVO</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products/">Products</a>
+        <a href="{% url 'orders:order_history' %}">My Orders</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>My Orders</h1>
+    <p class="subtitle">View and track all your ZIVO purchases.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="margin-bottom:15px; color:green;">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endif %}
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <div class="order-top">
+                    <div>
+                        <h3>Order #{{ order.id }}</h3>
+                        <p>Placed on: {{ order.created_at|date:"d M Y" }}</p>
+                    </div>
+
+                    <span class="status">
+                        {{ order.status }}
+                    </span>
+                </div>
+
+                <div class="order-info">
+                    <p>
+                        <strong>Customer:</strong>
+                        {{ order.customer_name }}
+                    </p>
+
+                    <p>
+                        <strong>Total:</strong>
+                        ₹{{ order.total_amount }}
+                    </p>
+                </div>
+
+                <div class="buttons">
+
+                    <a href="{% url 'orders:order_detail' order.id %}"
+                       class="btn details">
+                        View Details
+                    </a>
+
+                    {% if order.status == 'pending' %}
+                        <form method="POST"
+                              action="{% url 'orders:cancel_order' order.id %}"
+                              onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="btn cancel">
+                                Cancel Order
+                            </button>
+
+                        </form>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Orders Yet</h2>
+            <p>You haven't placed any orders yet.</p>
+
+            <a href="/products/" class="shop">
+                Start Shopping
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 ZIVO Marketplace. All Rights Reserved.
+</footer>
+
+</body>
+</html>

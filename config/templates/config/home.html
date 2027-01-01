@@ -1,0 +1,1203 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIVO | Discover Your Style</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F7F5EF;
+            color: #26332E;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            min-height: 85px;
+            padding: 12px 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #FFFEFA;
+            border-bottom: 1px solid #EAE5D9;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #174638;
+            flex-shrink: 0;
+        }
+
+        .top-search {
+            display: flex;
+            flex: 1;
+            max-width: 350px;
+            min-width: 180px;
+        }
+
+        .top-search input {
+            flex: 1;
+            width: 100%;
+            min-width: 0;
+            padding: 12px 15px;
+            border: 1px solid #D8D2C5;
+            border-right: none;
+            border-radius: 25px 0 0 25px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .top-search button {
+            background: #174638;
+            color: #D3B477;
+            border: none;
+            padding: 0 17px;
+            border-radius: 0 25px 25px 0;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .top-search button:hover {
+            background: #B08D50;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #555E56;
+            white-space: normal;
+            flex-wrap: wrap;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nav-links a:hover {
+            color: #B08D50;
+        }
+
+        .wishlist-nav {
+            color: #B08D50 !important;
+            font-weight: 700;
+        }
+
+        .nav-button {
+            background: #174638;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 3px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-button:hover {
+            background: #B08D50;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            padding: 75px 10%;
+            background:
+                linear-gradient(90deg,
+                    rgba(15, 48, 39, .94),
+                    rgba(15, 48, 39, .62),
+                    rgba(15, 48, 39, .08)),
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 610px;
+        }
+
+        .eyebrow {
+            color: #E4C98D;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(44px, 6vw, 75px);
+            line-height: 1.13;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            color: #E6E8E2;
+            line-height: 1.9;
+            font-size: 15px;
+            max-width: 470px;
+            margin-bottom: 35px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #D3B477;
+            color: #173D32;
+            padding: 16px 32px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            transition: .3s;
+        }
+
+        .hero-button:hover {
+            background: #F2E3BF;
+            transform: translateY(-3px);
+        }
+
+        /* BENEFITS */
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: #FFFEFA;
+            padding: 30px 8%;
+            border-bottom: 1px solid #EAE5D9;
+        }
+
+        .benefit {
+            text-align: center;
+            padding: 10px;
+            border-right: 1px solid #EAE5D9;
+        }
+
+        .benefit:last-child {
+            border: none;
+        }
+
+        .benefit h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: #174638;
+            margin-bottom: 7px;
+        }
+
+        .benefit p {
+            color: #81857D;
+            font-size: 12px;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section {
+            padding: 85px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: #B08D50;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            color: #174638;
+            font-weight: 500;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: #85877F;
+            font-size: 14px;
+        }
+
+        /* CATEGORIES */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .category {
+            display: block;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            background: #E8E2D6;
+            color: white;
+        }
+
+        .category img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s;
+        }
+
+        .category:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                transparent 35%,
+                rgba(15, 38, 31, .8)
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 23px;
+            color: white;
+        }
+
+        .category-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .category-overlay p {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #E6D8B9;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: #EDE9DE;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            padding: 85px 10%;
+        }
+
+        .about img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+
+        .about-text span {
+            color: #B08D50;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            line-height: 1.2;
+            color: #174638;
+            margin: 18px 0;
+        }
+
+        .about-text p {
+            color: #74786F;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .text-link {
+            color: #174638;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid #B08D50;
+            padding-bottom: 7px;
+        }
+
+        /* PRODUCTS */
+
+        .products-section {
+            padding: 85px 8%;
+            background: #F7F5EF;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            display: block;
+            min-width: 0;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            background: #FFFEFA;
+            border: 1px solid #EAE5D9;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(29, 58, 46, .10);
+        }
+
+        .product-card img {
+            display: block;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            color: #174638;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #81857D;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .product-info .product-price {
+            color: #B08D50;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .product-discount {
+            display: inline-block;
+            background: #8b1e1e;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        /* FLASH SALE */
+
+        .flash-sale-section {
+            padding: 85px 8%;
+            background: #EDE9DE;
+        }
+
+        .flash-sale-section .section-heading h2 {
+            color: #8b1e1e;
+        }
+
+        .flash-sale-tag {
+            display: inline-block;
+            background: #8b1e1e;
+            color: white;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .flash-countdown {
+            margin: 12px 0;
+            padding: 10px;
+            background: #174638;
+            color: #D3B477;
+            border: 1px solid #D3B477;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .countdown-time {
+            display: block;
+        }
+
+        .view-all-products {
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        /* ACCOUNT CARDS */
+
+        .account-section {
+            padding: 85px 8%;
+            background: #FFFEFA;
+        }
+
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .account-card {
+            background: #F7F5EF;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid #E8E1D3;
+            transition: .3s;
+        }
+
+        .account-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(29, 58, 46, .09);
+            border-color: #C5A76B;
+        }
+
+        .account-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .account-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #174638;
+            margin-bottom: 13px;
+        }
+
+        .account-card p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #81857D;
+            min-height: 48px;
+        }
+
+        .account-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .account-links a {
+            background: #174638;
+            color: white;
+            padding: 12px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+        .account-links a.secondary {
+            background: transparent;
+            color: #174638;
+            border: 1px solid #174638;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #12372D;
+            color: white;
+            padding: 55px 8% 25px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            letter-spacing: 5px;
+            color: #D3B477;
+        }
+
+        footer p {
+            color: #C2CEC6;
+            font-size: 13px;
+            margin-top: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.15);
+            margin-top: 35px;
+            padding-top: 20px;
+            color: #AAB9B0;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1150px) {
+            .navbar {
+                gap: 12px;
+                padding: 12px 2%;
+            }
+
+            .nav-links {
+                gap: 10px;
+                font-size: 10px;
+            }
+
+            .top-search {
+                max-width: 260px;
+            }
+
+            .logo {
+                font-size: 29px;
+            }
+        }
+
+        @media(max-width: 900px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .top-search {
+                max-width: none;
+                order: 3;
+                flex-basis: 100%;
+            }
+
+            .category-grid,
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .account-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 18px 20px;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 29px;
+            }
+
+            .nav-links {
+                width: 100%;
+                flex-wrap: wrap;
+                font-size: 12px;
+                order: 4;
+            }
+
+            .nav-button {
+                margin-left: auto;
+            }
+
+            .hero {
+                min-height: 500px;
+                padding: 55px 7%;
+            }
+
+            .benefits {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .benefit {
+                border-right: none;
+                border-bottom: 1px solid #EAE5D9;
+                padding-bottom: 18px;
+            }
+
+            .category-grid,
+            .products-grid,
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2,
+            .about-text h2 {
+                font-size: 34px;
+            }
+
+            .section,
+            .products-section,
+            .flash-sale-section {
+                padding: 60px 7%;
+            }
+
+            .about {
+                padding: 60px 7%;
+            }
+
+            .account-section {
+                padding: 60px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="/" class="logo">ZIVO.</a>
+
+        <form class="top-search" method="GET" action="/products/">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search for products..."
+            >
+            <button type="submit">SEARCH</button>
+        </form>
+
+        <nav class="nav-links">
+            <a href="/">HOME</a>
+            <a href="#categories">CATEGORIES</a>
+            <a href="#flash-sale">FLASH SALE</a>
+            <a href="#products">PRODUCTS</a>
+            <a href="#about">ABOUT</a>
+            <a href="#accounts">MY ACCOUNT</a>
+
+            <a href="{% url 'products:wishlist' %}" class="wishlist-nav">
+                ♡ WISHLIST
+            </a>
+        </nav>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'accounts:logout' %}" class="nav-button">
+                LOGOUT
+            </a>
+        {% else %}
+            <a href="{% url 'accounts:login' %}" class="nav-button">
+                SIGN IN
+            </a>
+        {% endif %}
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="eyebrow">THE ART OF EVERYDAY LIVING</div>
+
+            <h1>Discover a World of Exceptional Finds.</h1>
+
+            <p>
+                Explore thoughtfully selected products, discover
+                inspiring brands, and enjoy a shopping experience
+                designed around you.
+            </p>
+
+            <a href="#categories" class="hero-button">
+                EXPLORE COLLECTIONS →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+
+    <section class="benefits">
+
+        <div class="benefit">
+            <h3>Curated Collections</h3>
+            <p>Discover products across multiple categories.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>Independent Sellers</h3>
+            <p>Explore products from different businesses.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>Easy Shopping</h3>
+            <p>A convenient marketplace experience.</p>
+        </div>
+
+    </section>
+
+    <!-- CATEGORIES -->
+
+    <section class="section" id="categories">
+
+        <div class="section-heading">
+            <span>EXPLORE ZIVO</span>
+            <h2>Shop by Category</h2>
+            <p>Find something special for every part of your life.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <a href="/products/?category=fashion" class="category">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Fashion">
+                <div class="category-overlay">
+                    <h3>Fashion</h3>
+                    <p>STYLE THAT SPEAKS</p>
+                </div>
+            </a>
+
+            <a href="/products/?category=electronics" class="category">
+                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=85" alt="Electronics">
+                <div class="category-overlay">
+                    <h3>Electronics</h3>
+                    <p>TECH MEETS LIFESTYLE</p>
+                </div>
+            </a>
+
+            <a href="/products/?category=home" class="category">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85" alt="Home decor">
+                <div class="category-overlay">
+                    <h3>Home & Living</h3>
+                    <p>BEAUTIFUL SPACES</p>
+                </div>
+            </a>
+
+            <a href="/products/?category=beauty" class="category">
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85" alt="Beauty">
+                <div class="category-overlay">
+                    <h3>Beauty</h3>
+                    <p>YOUR EVERYDAY RITUAL</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <img
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85"
+            alt="ZIVO shopping experience"
+        >
+
+        <div class="about-text">
+
+            <span>WELCOME TO ZIVO</span>
+
+            <h2>More Than Shopping. A Better Way to Discover.</h2>
+
+            <p>
+                ZIVO brings customers and independent sellers together
+                in one marketplace. From everyday essentials to
+                distinctive finds, discover products and businesses
+                in one convenient destination.
+            </p>
+
+            <a href="#accounts" class="text-link">
+                DISCOVER ZIVO →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FLASH SALE COLLECTION -->
+
+    <section class="flash-sale-section" id="flash-sale">
+
+        <div class="section-heading">
+
+            <span>LIMITED TIME OFFERS</span>
+
+            <h2>⚡ Flash Sale</h2>
+
+            <p>
+                Grab your favourite products before the offers expire!
+            </p>
+
+        </div>
+
+        <div class="products-grid">
+
+            {% for product in flash_sale_products %}
+
+                <a href="{% url 'products:product_detail' product.id %}"
+                   class="product-card">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}">
+                    {% endif %}
+
+                    <div class="product-info">
+
+                        <div class="flash-sale-tag">
+                            ⚡ FLASH SALE
+                        </div>
+
+                        <h3>{{ product.name }}</h3>
+
+                        {% if product.active_offer %}
+
+                            <div class="product-discount">
+                                {{ product.active_offer.discount_percentage }}% OFF
+                            </div>
+
+                            <p>
+                                <span style="text-decoration: line-through; color: #999;">
+                                    ₹{{ product.price }}
+                                </span>
+                            </p>
+
+                            <div class="flash-countdown"
+                                 data-end="{{ product.active_offer.end_date|date:'c' }}">
+
+                                <span class="countdown-time">
+                                    Loading...
+                                </span>
+
+                            </div>
+
+                            <p class="product-price">
+                                ₹{{ product.active_offer.discounted_price|floatformat:2 }}
+                            </p>
+
+                        {% endif %}
+
+                        <p>{{ product.category }}</p>
+
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <p style="text-align:center; grid-column:1/-1;">
+                    No flash sale products available right now.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="view-all-products">
+
+            <a href="{% url 'products:product_list' %}"
+               class="hero-button">
+                SHOP ALL PRODUCTS →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- REGULAR PRODUCT COLLECTION -->
+
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+
+            <span>OUR COLLECTION</span>
+
+            <h2>Explore Our Products</h2>
+
+            <p>
+                Discover beautiful products from our trusted sellers.
+            </p>
+
+        </div>
+
+        <div class="products-grid">
+
+            {% for product in products %}
+
+                <a href="{% url 'products:product_detail' product.id %}"
+                   class="product-card">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}">
+                    {% endif %}
+
+                    <div class="product-info">
+
+                        <h3>{{ product.name }}</h3>
+
+                        {% if product.active_offer %}
+
+                            <div class="product-discount">
+                                {{ product.active_offer.discount_percentage }}% OFF
+                            </div>
+
+                            <p>
+                                <span style="text-decoration: line-through; color: #999; font-size: 14px;">
+                                    ₹{{ product.price }}
+                                </span>
+                            </p>
+
+                            <div class="flash-countdown"
+                                 data-end="{{ product.active_offer.end_date|date:'c' }}">
+
+                                <span class="countdown-time">
+                                    Loading...
+                                </span>
+
+                            </div>
+
+                            <p class="product-price">
+                                ₹{{ product.active_offer.discounted_price|floatformat:2 }}
+                            </p>
+
+                        {% else %}
+
+                            <p class="product-price">
+                                ₹{{ product.price }}
+                            </p>
+
+                        {% endif %}
+
+                        <p>{{ product.category }}</p>
+
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <p>No approved products available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="view-all-products">
+
+            <a href="{% url 'products:product_list' %}"
+               class="hero-button">
+                VIEW ALL PRODUCTS →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- CUSTOMER / SELLER / ADMIN -->
+
+    <section class="account-section" id="accounts">
+
+        <div class="section-heading">
+
+            <span>JOIN THE EXPERIENCE</span>
+
+            <h2>Welcome to ZIVO</h2>
+
+            <p>Choose how you would like to get started.</p>
+
+        </div>
+
+        <div class="account-grid">
+
+            <div class="account-card">
+
+                <div class="account-icon">🛍️</div>
+
+                <h3>Customer</h3>
+
+                <p>
+                    Explore products, discover collections,
+                    and enjoy convenient online shopping.
+                </p>
+
+                <div class="account-links">
+
+                    <a href="{% url 'accounts:login' %}">
+                        Customer Login
+                    </a>
+
+                    <a href="/accounts/register/customer/"
+                       class="secondary">
+                        Register
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="account-card">
+
+                <div class="account-icon">🏪</div>
+
+                <h3>Seller</h3>
+
+                <p>
+                    Bring your products to ZIVO and grow
+                    your business with your own seller account.
+                </p>
+
+                <div class="account-links">
+
+                    <a href="{% url 'accounts:login' %}">
+                        Seller Login
+                    </a>
+
+                    <a href="/accounts/register/seller/"
+                       class="secondary">
+                        Register
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="account-card">
+
+                <div class="account-icon">✦</div>
+
+                <h3>Administrator</h3>
+
+                <p>
+                    Manage the marketplace, oversee users,
+                    and administer the ZIVO platform.
+                </p>
+
+                <div class="account-links">
+
+                    <a href="/admin/login/">
+                        Admin Login
+                    </a>
+
+                    <a href="/admin/auth/user/add/"
+                       class="secondary">
+                        Admin Register
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">ZIVO.</div>
+
+        <p>
+            Discover More. Shop Better. Live Beautifully.
+        </p>
+
+        <div class="footer-bottom">
+            © 2027 ZIVO. All rights reserved.
+        </div>
+
+    </footer>
+
+    <!-- FLASH SALE COUNTDOWN SCRIPT -->
+
+    <script>
+
+        function updateFlashCountdowns() {
+
+            const countdowns =
+                document.querySelectorAll('.flash-countdown');
+
+            countdowns.forEach(function(timer) {
+
+                const endDate =
+                    new Date(timer.dataset.end).getTime();
+
+                const now = new Date().getTime();
+
+                const distance = endDate - now;
+
+                const display =
+                    timer.querySelector('.countdown-time');
+
+                if (isNaN(endDate)) {
+                    display.textContent = "Invalid sale date";
+                    return;
+                }
+
+                if (distance <= 0) {
+                    display.textContent = "SALE ENDED";
+                    return;
+                }
+
+                const days = Math.floor(
+                    distance / (1000 * 60 * 60 * 24)
+                );
+
+                const hours = Math.floor(
+                    (distance / (1000 * 60 * 60)) % 24
+                );
+
+                const minutes = Math.floor(
+                    (distance / (1000 * 60)) % 60
+                );
+
+                const seconds = Math.floor(
+                    (distance / 1000) % 60
+                );
+
+                display.textContent =
+                    days + "d " +
+                    hours + "h " +
+                    minutes + "m " +
+                    seconds + "s";
+
+            });
+
+        }
+
+        updateFlashCountdowns();
+
+        setInterval(updateFlashCountdowns, 1000);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful | ZIVO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .success-card {
+            background: white;
+            max-width: 520px;
+            width: 100%;
+            padding: 45px 30px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            color: #b58b45;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .check {
+            width: 85px;
+            height: 85px;
+            background: #e7f6eb;
+            color: #23964a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            margin: 0 auto 25px;
+        }
+
+        h1 {
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .order-info {
+            background: #f8f6f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            line-height: 2;
+            color: #333;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #b58b45;
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .home-btn:hover {
+            background: #967037;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-card">
+
+        <div class="brand">ZIVO</div>
+
+        <div class="check">✓</div>
+
+        <h1>Order Successful!</h1>
+
+        <p>Thank you for shopping with ZIVO.</p>
+
+        <p>Your order has been successfully placed.</p>
+
+        {% if order %}
+        <div class="order-info">
+            <strong>Order Number:</strong> #{{ order.id }}<br>
+            <strong>Customer:</strong> {{ order.customer_name }}<br>
+            <strong>Total Amount:</strong> ₹{{ order.total_amount }}<br>
+            <strong>Status:</strong> {{ order.get_status_display }}
+        </div>
+        {% endif %}
+
+        <a href="/" class="home-btn">Continue Shopping</a>
+
+    </div>
+
+</body>
+</html>

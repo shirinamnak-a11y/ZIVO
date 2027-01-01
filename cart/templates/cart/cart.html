@@ -1,0 +1,213 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Shopping Cart | ZIVO{% endblock %}
+
+{% block content %}
+
+<style>
+.cart-page {
+    background: #f8f7f4;
+    padding: 60px 7%;
+    min-height: 75vh;
+}
+
+.cart-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.cart-title {
+    font-size: 34px;
+    margin-bottom: 35px;
+    color: #222;
+}
+
+.cart-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    background: #f5f3ef;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.cart-info {
+    flex: 1;
+}
+
+.cart-info h3 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.cart-price {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.cart-quantity {
+    color: #666;
+    margin-top: 8px;
+}
+
+.cart-total {
+    text-align: right;
+    margin-top: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+}
+
+.cart-total span {
+    color: #e67e22;
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.cart-btn {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 6px;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cart-btn:hover {
+    background: #e67e22;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-cart h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+@media(max-width: 600px) {
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .cart-total {
+        text-align: left;
+    }
+}
+</style>
+
+<section class="cart-page">
+
+<div class="cart-container">
+
+    <h1 class="cart-title">My Shopping Cart</h1>
+
+    <div class="cart-box">
+
+        {% if cart_items %}
+
+            {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}"
+                             alt="{{ item.product.name }}">
+                    {% endif %}
+
+                    <div class="cart-info">
+
+                        <h3>{{ item.product.name }}</h3>
+
+                        <p class="cart-price">
+                            ₹{{ item.product.price }}
+                        </p>
+
+                        <p class="cart-quantity">
+                            Quantity: {{ item.quantity }}
+                        </p>
+
+                    </div>
+
+                    <div>
+                        ₹{{ item.total_price }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="cart-total">
+                Total: <span>₹{{ total }}</span>
+            </div>
+
+            <div class="cart-actions">
+
+                <a href="/products/" class="cart-btn">
+                    Continue Shopping
+                </a>
+
+                <a href="{% url 'orders:checkout' %}" 
+   style="display:inline-block;
+          background:#e67e22;
+          color:white;
+          padding:14px 25px;
+          border-radius:8px;
+          text-decoration:none;
+          font-weight:bold;">
+    Proceed to Checkout →
+</a>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-cart">
+
+                <h2>Your cart is empty!</h2>
+
+                <p>Discover something special at ZIVO.</p>
+
+                <br>
+
+                <a href="/products/" class="cart-btn">
+                    Explore Products
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIVO | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: #202b3c;
+        }
+
+        .login-container {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.09);
+        }
+
+        .logo {
+            text-align: center;
+            color: #14213d;
+            font-size: 35px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #697586;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 16px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dbe5;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #24527a;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 7px;
+            background: #14213d;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #24527a;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #a11b1b;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .register-links {
+            text-align: center;
+            margin-top: 25px;
+            line-height: 2;
+        }
+
+        .register-links a,
+        .home-link {
+            color: #24527a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-links a:hover,
+        .home-link:hover {
+            color: #fca311;
+        }
+
+        .home {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .help-text {
+            color: #697586;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">ZIVO</div>
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+            Sign in to your ZIVO account
+        </p>
+
+        {% if form.errors %}
+            <div class="error">
+                Your username or password is incorrect,
+                or your account may not yet be approved.
+            </div>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="id_username">Username</label>
+            <input
+                type="text"
+                name="username"
+                id="id_username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+                autofocus
+            >
+
+            <label for="id_password">Password</label>
+            <input
+                type="password"
+                name="password"
+                id="id_password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button type="submit">LOGIN</button>
+        </form>
+
+        <div class="register-links">
+            <p>Don't have an account?</p>
+
+            <a href="{% url 'accounts:customer_register' %}">
+                Register as Customer
+            </a>
+
+            <br>
+
+            <a href="{% url 'accounts:seller_register' %}">
+                Register as Seller
+            </a>
+        </div>
+
+        <div class="home">
+            <a class="home-link" href="{% url 'home' %}">
+                Back to Homepage
+            </a>
+        </div>
+
+        <p class="help-text">
+            Seller accounts require administrator approval.
+        </p>
+
+    </div>
+
+</body>
+</html>

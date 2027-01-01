@@ -1,0 +1,265 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.checkout-page {
+    background: #f8f5ef;
+    min-height: 100vh;
+    padding: 45px 20px;
+}
+
+.checkout-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.checkout-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 35px;
+    color: #292929;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+}
+
+.checkout-box {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.06);
+}
+
+.checkout-box h2 {
+    margin-bottom: 22px;
+    color: #292929;
+}
+
+.field-label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+.checkout-box input[type="text"],
+.checkout-box input[type="tel"],
+.checkout-box textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.checkout-box textarea {
+    min-height: 110px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.payment-option:has(input:checked) {
+    border: 2px solid #e67e22;
+    background: #fff8f1;
+}
+
+.payment-option input {
+    width: 19px;
+    height: 19px;
+    accent-color: #e67e22;
+}
+
+.payment-option span {
+    font-weight: 600;
+}
+
+.payment-note {
+    color: #777;
+    font-size: 13px;
+    margin: 5px 0 15px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item p {
+    color: #777;
+    margin-top: 7px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.place-order {
+    width: 100%;
+    padding: 16px;
+    background: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.place-order:hover {
+    background: #cf6815;
+}
+
+.checkout-error {
+    color: #b42318;
+    background: #ffe5e5;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #e67e22;
+    text-decoration: none;
+}
+
+@media(max-width:750px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="checkout-page">
+
+<div class="checkout-container">
+
+<h1 class="checkout-title">Complete Your Order</h1>
+
+<div class="checkout-layout">
+
+<!-- DELIVERY AND PAYMENT -->
+
+<div class="checkout-box">
+
+<h2>Delivery Information</h2>
+
+{% if error %}
+<div class="checkout-error">{{ error }}</div>
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label class="field-label">Full Name</label>
+<input type="text" name="customer_name"
+       placeholder="Enter your full name" required>
+
+<label class="field-label">Phone Number</label>
+<input type="tel" name="phone"
+       placeholder="Enter your phone number"
+       maxlength="15" required>
+
+<label class="field-label">Delivery Address</label>
+<textarea name="address"
+          placeholder="Enter your complete address"
+          required></textarea>
+
+<h2 style="margin-top:30px;">Select Payment Method</h2>
+
+<label class="payment-option">
+<input type="radio" name="payment_method"
+       value="cod" checked required>
+<span>💵 Cash on Delivery (COD)</span>
+</label>
+
+<p class="payment-note">
+Pay when your order arrives at your doorstep.
+</p>
+
+<label class="payment-option">
+<input type="radio" name="payment_method"
+       value="upi">
+<span>📱 UPI Payment</span>
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment_method"
+       value="card">
+<span>💳 Debit / Credit Card</span>
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment_method"
+       value="netbanking">
+<span>🏦 Net Banking</span>
+</label>
+
+<button type="submit" class="place-order">
+Place Order
+</button>
+
+</form>
+
+<a href="/cart/" class="back-link">
+← Back to Cart
+</a>
+
+</div>
+
+<!-- ORDER SUMMARY -->
+
+<div class="checkout-box">
+
+<h2>Your Order Summary</h2>
+
+{% for item in cart_items %}
+
+<div class="order-item">
+<div>
+<strong>{{ item.product.name }}</strong>
+<p>Quantity: {{ item.quantity }}</p>
+</div>
+
+<strong>₹{{ item.price|floatformat:2 }}</strong>
+</div>
+
+{% empty %}
+<p>Your cart is empty.</p>
+{% endfor %}
+
+<div class="total-row">
+<span>Total Amount</span>
+<span>₹{{ total|floatformat:2 }}</span>
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+
+{% endblock %}
