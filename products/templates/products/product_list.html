@@ -10,8 +10,6 @@
     min-height: 100vh;
 }
 
-/* SEARCH BAR */
-
 .zivo-search {
     max-width: 700px;
     margin: 0 auto 45px;
@@ -24,7 +22,6 @@
     border: 1px solid #b99a45;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
 .zivo-search input {
@@ -33,12 +30,6 @@
     padding: 17px 20px;
     border: none;
     outline: none;
-    font-size: 15px;
-    color: #263b2b;
-}
-
-.zivo-search input::placeholder {
-    color: #999;
 }
 
 .zivo-search button {
@@ -48,12 +39,6 @@
     color: #d6b45c;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
-}
-
-.zivo-search button:hover {
-    background: #b99a45;
-    color: white;
 }
 
 .clear-search {
@@ -62,10 +47,7 @@
     margin-top: 12px;
     color: #263b2b;
     text-decoration: none;
-    font-size: 13px;
 }
-
-/* PRODUCTS HEADING */
 
 .products-heading {
     text-align: center;
@@ -76,15 +58,11 @@
     font-size: 38px;
     letter-spacing: 3px;
     color: #171717;
-    margin-bottom: 10px;
 }
 
 .products-heading p {
     color: #777;
-    font-size: 15px;
 }
-
-/* PRODUCT GRID */
 
 .product-grid {
     display: grid;
@@ -101,11 +79,8 @@
 }
 
 .product-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    transform: translateY(-6px);
 }
-
-/* PRODUCT IMAGE */
 
 .product-image {
     width: 100%;
@@ -119,11 +94,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: 0.4s;
-}
-
-.product-card:hover .product-image img {
-    transform: scale(1.06);
 }
 
 .no-image {
@@ -133,8 +103,6 @@
     justify-content: center;
     color: #999;
 }
-
-/* WISHLIST HEART */
 
 .wishlist-heart {
     position: absolute;
@@ -157,16 +125,7 @@
     font-size: 25px;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
-
-.wishlist-heart button:hover,
-.wishlist-heart a:hover {
-    background: #263b2b;
-    color: white;
-}
-
-/* PRODUCT DETAILS */
 
 .product-info {
     padding: 20px;
@@ -185,17 +144,30 @@
     margin-bottom: 18px;
 }
 
-/* VIEW PRODUCT BUTTON */
+.product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
-.view-button {
+.view-button,
+.add-cart-btn {
     display: block;
+    width: 100%;
+    box-sizing: border-box;
     text-align: center;
     text-decoration: none;
-    background: #263b2b;
-    color: #d6b45c;
+    border: none;
     padding: 12px;
     border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
     transition: 0.3s;
+}
+
+.view-button {
+    background: #263b2b;
+    color: #d6b45c;
 }
 
 .view-button:hover {
@@ -203,7 +175,20 @@
     color: white;
 }
 
-/* RESPONSIVE DESIGN */
+.add-cart-btn {
+    background: #b99a45;
+    color: white;
+}
+
+.add-cart-btn:hover {
+    background: #263b2b;
+    color: #d6b45c;
+}
+
+.add-cart-btn:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
 
 @media(max-width: 1000px) {
     .product-grid {
@@ -219,13 +204,8 @@
     .products-heading h1 {
         font-size: 28px;
     }
-
-    .zivo-search button {
-        padding: 17px 15px;
-    }
 }
 </style>
-
 
 <section class="products-section">
 
@@ -250,9 +230,7 @@
                 >
             {% endif %}
 
-            <button type="submit">
-                SEARCH
-            </button>
+            <button type="submit">SEARCH</button>
 
         </form>
 
@@ -265,28 +243,18 @@
 
     </div>
 
-
-    <!-- PRODUCTS HEADING -->
+    <!-- HEADING -->
 
     <div class="products-heading">
-
         <h1>THE ZIVO COLLECTION</h1>
-
         <p>Discover products you'll love.</p>
-
     </div>
 
-
-    <!-- SEARCH RESULT MESSAGE -->
-
     {% if search_query %}
-
         <p style="text-align:center; margin-bottom:25px; color:#263b2b;">
             Search results for "{{ search_query }}"
         </p>
-
     {% endif %}
-
 
     <!-- PRODUCT COLLECTION -->
 
@@ -299,44 +267,28 @@
                 <div class="product-image">
 
                     {% if product.image %}
-
-                        <img
-                            src="{{ product.image.url }}"
-                            alt="{{ product.name }}"
-                        >
-
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}">
                     {% else %}
-
-                        <div class="no-image">
-                            Image coming soon
-                        </div>
-
+                        <div class="no-image">Image coming soon</div>
                     {% endif %}
 
-
-                    <!-- WISHLIST HEART -->
+                    <!-- WISHLIST -->
 
                     <div class="wishlist-heart">
 
                         {% if user.is_authenticated %}
 
-                            <form
-                                method="POST"
-                                action="{% url 'products:toggle_wishlist' product.id %}"
-                            >
+                            <form method="POST"
+                                  action="{% url 'products:toggle_wishlist' product.id %}">
 
                                 {% csrf_token %}
 
-                                <input
-                                    type="hidden"
-                                    name="next"
-                                    value="{{ next_url }}"
-                                >
+                                <input type="hidden"
+                                       name="next"
+                                       value="{{ next_url }}">
 
-                                <button
-                                    type="submit"
-                                    title="Add or remove from wishlist"
-                                >
+                                <button type="submit" title="Wishlist">
 
                                     {% if product.id in wishlist_product_ids %}
                                         ♥
@@ -350,10 +302,7 @@
 
                         {% else %}
 
-                            <a
-                                href="/accounts/login/?next={{ next_url|urlencode }}"
-                                title="Login to save to wishlist"
-                            >
+                            <a href="/accounts/login/?next={{ next_url|urlencode }}">
                                 ♡
                             </a>
 
@@ -363,8 +312,7 @@
 
                 </div>
 
-
-                <!-- PRODUCT DETAILS -->
+                <!-- PRODUCT INFORMATION -->
 
                 <div class="product-info">
 
@@ -374,12 +322,43 @@
                         ₹{{ product.price }}
                     </div>
 
-                    <a
-                        href="{% url 'products:product_detail' product.id %}"
-                        class="view-button"
-                    >
-                        VIEW PRODUCT
-                    </a>
+                    <div class="product-actions">
+
+                        <!-- VIEW PRODUCT -->
+
+                        <a href="{% url 'products:product_detail' product.id %}"
+                           class="view-button">
+                            VIEW PRODUCT
+                        </a>
+
+                        <!-- ADD TO CART -->
+
+                        {% if product.stock > 0 %}
+
+                            <form method="POST"
+                                  action="{% url 'cart:add_to_cart' product.id %}">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="quantity"
+                                       value="1">
+
+                                <button type="submit" class="add-cart-btn">
+                                    🛒 ADD TO CART
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <button class="add-cart-btn" disabled>
+                                OUT OF STOCK
+                            </button>
+
+                        {% endif %}
+
+                    </div>
 
                 </div>
 

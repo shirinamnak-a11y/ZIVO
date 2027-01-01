@@ -123,6 +123,34 @@
 }
 
 /* BUTTONS */
+.add-cart-btn {
+    background: #b99a45;
+    color: white;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.add-cart-btn:hover {
+    background: #263b2b;
+    color: #d6b45c;
+}
+
+.add-cart-btn:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+.quantity-input {
+    width: 65px;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
 
 .product-actions {
     display: flex;
@@ -323,7 +351,45 @@
                     Out of Stock
                 {% endif %}
             </p>
+<!-- ADD TO CART -->
 
+<div class="product-actions">
+
+    {% if product.stock > 0 %}
+
+        <form method="POST"
+              action="{% url 'cart:add_to_cart' product.id %}">
+
+            {% csrf_token %}
+
+            <label for="quantity">Quantity:</label>
+
+            <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                value="1"
+                min="1"
+                max="{{ product.stock }}"
+                class="quantity-input"
+                required
+            >
+
+            <button type="submit" class="add-cart-btn">
+                🛒 ADD TO CART
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <button type="button" class="add-cart-btn" disabled>
+            OUT OF STOCK
+        </button>
+
+    {% endif %}
+
+</div>       
 
             <!-- WISHLIST -->
 
